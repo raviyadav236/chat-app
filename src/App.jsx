@@ -5,18 +5,18 @@
   import { useState } from "react";
 
   function App() {
-    const [onSelectUser , setonselectUser] = useState(null);
-    const user = {
-      name: "Ravi Yadav",
-      avatar: "https://i.pravatar.cc/100",
-      status: "online"          
-    }
+const [selectedUser, setSelectedUser] = useState(null);  
+  // const user = {
+  //     name: "Ravi Yadav",
+  //     avatar: "https://i.pravatar.cc/100",
+  //     status: "online"          
+  //   } 
 
     return (
       <div className="flex h-screen">
         {/* <Registrationform/> */}
-        <Sidebar user = {setonselectUser} />
-        <ChatWindow user={user} />
+        <Sidebar onSelectUser = {setSelectedUser} />
+        <ChatWindow user={selectedUser} />
         <TypeIndicator/>
         
         

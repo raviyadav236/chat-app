@@ -36,8 +36,8 @@
     <div className="relative">
 
     <img
-    src="https://randomuser.me/api/portraits/men/1.jpg"        
-    alt={user.name}
+src={user.avatar}
+        alt={user.name}
     className="w-10 h-10 rounded-full object-cover"
     />
 
@@ -53,10 +53,11 @@
     {user.name}
     </h2>
 
-    <span className="text-xs text-slate-500">
-    {statusLabels[user.status  || "Offline"]}
-    </span>
-
+   <span className="text-xs text-slate-500">
+  {user.isAI
+    ? "AI Assistant 🤖"
+    : statusLabels[user.status] || "Offline"}
+</span>
     </div>
 
     </div>
