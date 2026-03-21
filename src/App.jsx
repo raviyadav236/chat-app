@@ -14,10 +14,10 @@
 
     return (
       <div className="flex h-screen">
-        <Registrationform/>
-        {/* <Sidebar user = {setonselectUser} /> */}
-        {/* <ChatWindow user={user} /> */}
-        {/* <TypeIndicator/> */}
+        {/* <Registrationform/> */}
+        <Sidebar user = {setonselectUser} />
+        <ChatWindow user={user} />
+        <TypeIndicator/>
         
         
       </div>
