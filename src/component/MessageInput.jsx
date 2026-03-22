@@ -8,7 +8,7 @@ export default function MessageInput({onsend}){
 
     const handlesumbit = (e) =>{
             e.preventDefault(); // it is build funtion help to not reload page again
-            if(!text.trim()) // trim is build function help to protect empty or null message to go away jane se rokta h khali value ko
+            if(!text.trim()) // trim is build function help to protect empty or null message to go away 
                 return;
                 onsend(text.trim()) // use to send meaasge in chatwindow parent 
                 setText(""); // empty the input box

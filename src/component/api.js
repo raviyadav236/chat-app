@@ -1,6 +1,6 @@
 import axios from "axios";
 
-const API_KEY = "AIzaSyAZGFWYiSaaLLW9kg1ccVqQOewCSjdNH8g"
+const API_KEY = import.meta.env.VITE_API_KEY;
 
 export const sendMessageToAI  = async(msg)=>{
     try{
@@ -9,11 +9,16 @@ export const sendMessageToAI  = async(msg)=>{
             contents:[{parts:[{text:msg}]}],
         }
     );
-    const reply =  res.data.candidates?.[0]?.content.parts[0].text;
+
+    const reply =  res?.data?.candidates?.[0]?.content?.parts[0]?.text;
 
     return reply || "no response from ai"
 }
 catch(error){
-console.error("API Error:", error.response?.data || error.message);return "Error: Ai is not responding"
+console.log("full error" , error);
+console.log("RESPONSE:", error?.response);
+console.log(" DATA", error.response?.data );
+
+return "Error: Ai is not responding"
 }
 }
